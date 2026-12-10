@@ -91,11 +91,21 @@ analyzeButton.addEventListener('click', async () => {
             method: "POST",
             body: formData
         });
-        const data = await response.json();
+       const responseText = await response.text();
 
-        if (!response.ok) {
-            throw new Error(data.error || 'The MRI could not be analyzed. Please try again.');
-        }
+let data;
+
+try {
+    data = JSON.parse(responseText);
+} catch {
+    throw new Error(
+        `Server returned an invalid response (HTTP ${response.status}). Please try again.`
+    );
+}
+
+if (!response.ok) {
+    throw new Error(data.error || 'MRI analysis failed.');
+}
 
         predictionName.textContent = data.prediction;
         const confidence = Number(data.confidence);
