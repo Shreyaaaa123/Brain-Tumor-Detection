@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7f5">
+    <title>Brain Tumor Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="Brain Tumor Detection home">
+            <span class="brand-mark" aria-hidden="true">B</span>
+            <span>NeuroScan <span class="brand-caption">MRI CLASSIFIER</span></span>
+        </a>
+        <span class="local-status"><span class="status-dot"></span> Local analysis</span>
+    </header>
+
+    <main class="page-shell">
+        <section class="intro" aria-labelledby="page-title">
+            <h1 id="page-title">Brain Tumor Detection</h1>
+            <p class="subtitle">Upload a brain MRI image to assist in brain tumor diagnosis.</p>
+        </section>
+
+        <section class="workspace" aria-label="MRI analysis">
+            <div class="upload-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="step-label">STEP 01</p>
+                        <h2>MRI image</h2>
+                    </div>
+                    <span class="file-hint">JPG, PNG or BMP</span>
+                </div>
+
+                <div class="preview-frame" id="previewFrame">
+                    <div class="empty-preview" id="emptyPreview">
+                        <span class="scan-symbol" aria-hidden="true"><span></span></span>
+                        <p>Your image preview will appear here</p>
+                    </div>
+                    <img id="imagePreview" alt="Selected brain MRI preview" hidden>
+                </div>
+
+                <input id="imageInput" type="file" accept="image/jpeg,image/png,image/bmp" hidden>
+                <div class="upload-actions">
+                    <label class="button button-secondary" for="imageInput">Choose MRI image</label>
+                    <button class="button button-primary" id="analyzeButton" type="button" disabled>
+                        <span class="button-icon" aria-hidden="true">↗</span>
+                        Analyze MRI
+                    </button>
+                </div>
+                <p class="selected-file" id="selectedFile" aria-live="polite">No image selected</p>
+                <p class="message error-message" id="errorMessage" role="alert" hidden></p>
+            </div>
+
+            <div class="result-panel" aria-live="polite">
+                <div class="panel-heading">
+                    <div>
+                        <p class="step-label">STEP 02</p>
+                        <h2>Analysis result</h2>
+                    </div>
+                    <span class="result-indicator" id="resultIndicator">READY</span>
+                </div>
+
+                <div class="result-content" id="resultContent">
+                    <div class="result-placeholder" id="resultPlaceholder">
+                        <span class="result-line" aria-hidden="true"></span>
+                        <p>Prediction will appear after analysis.</p>
+                    </div>
+                    <div class="loading-state" id="loadingState" hidden>
+                        <span class="spinner" aria-hidden="true"></span>
+                        <p>Analyzing MRI...</p>
+                    </div>
+                    <div class="prediction-result" id="predictionResult" hidden>
+                        <p class="result-label">PREDICTED CLASS</p>
+                        <h3 id="predictionName"></h3>
+                        <div class="confidence-block">
+                            <div class="confidence-heading">
+                                <span>Model Confidence</span>
+                                <strong id="confidenceValue"></strong>
+                            </div>
+                            <div class="confidence-track" aria-hidden="true">
+                                <span id="confidenceBar"></span>
+                            </div>
+                        </div>
+                        <p class="result-note">This result is a model prediction and is not a medical diagnosis.</p>
+                    </div>
+                </div>
+
+                <button class="reset-button" id="resetButton" type="button" hidden>
+                    <span aria-hidden="true">&#8634;</span> Choose another image
+                </button>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <span>Runs locally on your computer</span>
+            <span>For educational use</span>
+        </footer>
+    </main>
+</body>
+</html>
